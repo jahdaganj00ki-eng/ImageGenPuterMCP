@@ -1,0 +1,8 @@
+- [ ] Die VS Code Extension laesst sich als VSIX bauen und installieren
+- [ ] Eine Analyse laesst sich ueber einen prompt- oder kommandobasierten Start mit URL ausloesen
+- [ ] Die Erweiterung crawlt interne Seiten autonom innerhalb konfigurierbarer Grenzen
+- [ ] Die Analyse erkennt dokumentierte oder vermutete APIs, Endpunkte, GraphQL-, WebSocket- und Formularziele
+- [ ] Ergebnisse enthalten Belege wie Netzwerkfunde, Quellstellen oder Bundle-Hinweise
+- [ ] Die Erweiterung schreibt reproduzierbare Skripte oder Request-Beispiele fuer relevante Funde
+- [ ] Ein strukturierter Bericht fasst APIs, Endpunkte, Auth-Hinweise, Technologien, Abdeckung und Unsicherheiten zusammen
+- [ ] Fortschritt, Fehler und Analysegrenzen sind fuer Benutzer nachvollziehbar

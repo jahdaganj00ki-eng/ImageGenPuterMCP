@@ -1,0 +1,4 @@
+This project is marked as UNLICENSED.
+
+No permission is granted to use, copy, modify, or distribute this software
+except where explicit written permission has been provided by the project owner.

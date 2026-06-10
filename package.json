@@ -1,0 +1,114 @@
+{
+  "name": "website-api-analysis",
+  "displayName": "Website API Analysis",
+  "description": "VS Code extension basis for autonomous website and API analysis.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Testing"
+  ],
+  "activationEvents": [
+    "onCommand:websiteApiAnalysis.startAnalysis",
+    "onCommand:websiteApiAnalysis.openLastReport"
+  ],
+  "main": "./dist/extension.js",
+  "files": [
+    "dist/**/*",
+    "LICENSE.txt",
+    "README.md",
+    "package.json"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "websiteApiAnalysis.startAnalysis",
+        "title": "Website/API-Analyse starten",
+        "category": "Website API Analysis"
+      },
+      {
+        "command": "websiteApiAnalysis.openLastReport",
+        "title": "Letzten Analysebericht oeffnen",
+        "category": "Website API Analysis"
+      }
+    ],
+    "configuration": {
+      "title": "Website API Analysis",
+      "properties": {
+        "websiteApiAnalysis.scopeMode": {
+          "type": "string",
+          "enum": [
+            "same-origin",
+            "same-host",
+            "custom-allowlist"
+          ],
+          "default": "same-origin",
+          "description": "Legt fest, welche Ziele waehrend der Analyse als im Scope gelten."
+        },
+        "websiteApiAnalysis.scopeAllowlist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Optionale Host- oder Origin-Liste fuer den Scope, wenn 'custom-allowlist' aktiv ist."
+        },
+        "websiteApiAnalysis.maxCrawlDepth": {
+          "type": "number",
+          "default": 2,
+          "minimum": 0,
+          "description": "Maximale Tiefe, in der interne Seiten verfolgt werden duerfen."
+        },
+        "websiteApiAnalysis.maxPages": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "description": "Maximale Anzahl an Seiten, die ein Analyseauftrag besuchen darf."
+        },
+        "websiteApiAnalysis.analysisTimeoutMs": {
+          "type": "number",
+          "default": 60000,
+          "minimum": 1000,
+          "description": "Gesamttimeout eines Analyseauftrags in Millisekunden."
+        },
+        "websiteApiAnalysis.requestTimeoutMs": {
+          "type": "number",
+          "default": 15000,
+          "minimum": 1000,
+          "description": "Timeout fuer einzelne Netzwerk- oder Browser-Schritte in Millisekunden."
+        },
+        "websiteApiAnalysis.artifactOutputMode": {
+          "type": "string",
+          "enum": [
+            "workspace-folder",
+            "custom-directory",
+            "output-channel-only"
+          ],
+          "default": "workspace-folder",
+          "description": "Bestimmt, ob Artefakte im Workspace, in einem benutzerdefinierten Ordner oder nur im Output-Channel vorbereitet werden."
+        },
+        "websiteApiAnalysis.artifactOutputDirectory": {
+          "type": "string",
+          "default": ".website-api-analysis",
+          "description": "Relativer Workspace-Pfad oder absoluter Pfad fuer erzeugte Artefakte."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-yarn --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.2",
+    "typescript": "^5.5.4"
+  }
+}
